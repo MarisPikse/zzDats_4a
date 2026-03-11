@@ -66,13 +66,14 @@ int main() {
     }
 
     //pats TSP (meklēšu tuvāko, neapmeklēto pilsētu katrā iterācijā)
-    int pasreizejaPasvaldiba;
+    int riga = -1;
     for(int i = 0; i<count; i++) {
         if(pasvaldibas[i].nosaukums == "Rīgas valstspilsētas pašvaldība") {
-            pasreizejaPasvaldiba = i;
+            riga = i;
             break;
         }
     }
+    int pasreizejaPasvaldiba = riga;
     double marsrutaGarums = 0;
     vector<pasvaldiba> saraksts;
     vector<bool> apmeklets(count, false);
@@ -81,7 +82,7 @@ int main() {
     saraksts.push_back(pasvaldibas[pasreizejaPasvaldiba]);
     for (int i = 0; i < count - 1; ++i) {
         int tuvakaPasvaldiba = -1;
-        int mazakaisAttalums = 10000000; // nevajadzetu but lielakam par so :)
+        double mazakaisAttalums = 10000000; // nevajadzetu but lielakam par so :)
         for (int p = 0; p<count; p++) {
             if (!apmeklets[p] && adjMatrix[pasreizejaPasvaldiba][p] < mazakaisAttalums) {
                mazakaisAttalums = adjMatrix[pasreizejaPasvaldiba][p];
@@ -93,6 +94,9 @@ int main() {
         marsrutaGarums += mazakaisAttalums;
         pasreizejaPasvaldiba = tuvakaPasvaldiba;
     }
+    //ejam atpakaļ uz Rīgu
+    saraksts.push_back(pasvaldibas[riga]);
+    marsrutaGarums += adjMatrix[pasreizejaPasvaldiba][riga];
 
     //izdrukāju rezultātus
     cout<<"Aptuvens īsākā maršruta garums: "<<marsrutaGarums<<"km"<<endl;
